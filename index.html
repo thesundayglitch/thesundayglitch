@@ -241,6 +241,38 @@
           <a href="mailto:nazimkalim.shaikh25@colaistechoilm.ie" class="btn-out">Join 1k Waitlist →</a>
         </div>
       </div>
+      <script>
+  const form = document.getElementById("subscribe-form");
+  const status = document.getElementById("form-status");
+  const btn = document.getElementById("submit-btn");
+
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = "Joining...";
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        status.textContent = "✓ You're in! Welcome to The Sunday Glitch.";
+        status.className = "ok";
+        form.reset();
+      } else {
+        status.textContent = "× Glitch in the matrix. Try again.";
+        status.className = "err";
+      }
+    } catch {
+      status.textContent = "× Network error. Retry in a second.";
+      status.className = "err";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Join Free →";
+    }
+  });
+</script>
     </section>
 
     <footer>
