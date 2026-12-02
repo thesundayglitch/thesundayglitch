@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Sunday Glitch™ — Tech, Startups & Trends for Young Builders</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07070b; --card: #11111a; --border: #232336;
+      --text: #f3f4f6; --muted: #9ca3af; --blue: #5b8def;
+      --pink: #f472b6; --green: #34d399;
+      --grad: linear-gradient(90deg, #5b8def 0%, #a855f7 50%, #f472b6 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border); }
+    .brand { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.1rem; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-links { display: flex; gap: 20px; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover { color: #fff; }
+    .hero { text-align: center; padding: 48px 0 36px; }
+    .banner-wrap { max-width: 760px; margin: 0 auto 24px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); background: #000; }
+    .banner-wrap img { width: 100%; height: auto; display: block; }
+    .badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; background: rgba(91,141,239,0.12); border: 1px solid rgba(168,85,247,0.4); color: #d8b4fe; margin-bottom: 16px; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; line-height: 1.15; margin-bottom: 14px; }
+    .grad-text { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { max-width: 620px; margin: 0 auto 24px; color: var(--muted); font-size: 1.05rem; }
+    .signup-box { max-width: 500px; margin: 0 auto 10px; display: flex; gap: 8px; background: var(--card); padding: 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .signup-box input { flex: 1; background: transparent; border: none; color: #fff; padding: 10px 12px; font-size: 0.95rem; outline: none; }
+    .btn-primary { background: var(--grad); color: #07070b; font-weight: 700; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-size: 0.95rem; white-space: nowrap; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    #form-status { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; min-height: 20px; margin-bottom: 8px; }
+    .ok { color: var(--green); } .err { color: var(--pink); }
+    .sub-note { font-size: 0.82rem; color: var(--muted); }
+    .presenting { margin: 44px 0 32px; background: rgba(168,85,247,0.07); border: 1px solid rgba(168,85,247,0.35); border-radius: 16px; padding: 26px; text-align: center; }
+    .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--pink); margin-bottom: 8px; }
+    .presenting h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+    .presenting p { max-width: 600px; margin: 0 auto 14px; color: var(--muted); font-size: 0.95rem; }
+    .btn-cta { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; padding: 8px 16px; border-radius: 8px; background: rgba(255,255,255,0.06); border: 1px solid var(--border); }
+    .btn-cta:hover { border-color: var(--pink); }
+    .loop { padding: 16px 0 44px; text-align: center; }
+    .loop-label { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .marquee { overflow: hidden; mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent); }
+    .track { display: flex; width: max-content; gap: 20px; animation: scroll 20s linear infinite; }
+    .marquee:hover .track { animation-play-state: paused; }
+    @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .pill { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--border); padding: 10px 20px; border-radius: 12px; min-width: 200px; justify-content: center; }
+    .pill img { height: 26px; width: auto; object-fit: contain; border-radius: 4px; }
+    .pill span { font-weight: 700; font-size: 0.92rem; }
+    .tag { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--blue); background: rgba(91,141,239,0.12); padding: 2px 6px; border-radius: 4px; }
+    .section { padding: 44px 0; border-top: 1px solid var(--border); }
+    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 32px; }
+    .sec-head h2 { font-size: 1.85rem; font-weight: 800; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); }
+    .status-pill { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--green); background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.35); padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.9rem; }
+    .swap-box { margin-bottom: 24px; background: rgba(91,141,239,0.08); border: 1px solid rgba(91,141,239,0.45); border-radius: 14px; padding: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .swap-box h4 { font-size: 1.05rem; margin-bottom: 4px; }
+    .swap-box p { font-size: 0.9rem; color: var(--muted); max-width: 620px; }
+    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    .tier { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .tier.featured { border-color: var(--pink); }
+    .tier-name { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--blue); margin-bottom: 6px; }
+    .price { font-size: 1.9rem; font-weight: 800; margin-bottom: 12px; }
+    .price span { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+    .tier ul { list-style: none; font-size: 0.86rem; color: var(--muted); margin-bottom: 18px; }
+    .tier li { margin-bottom: 6px; }
+    .btn-out { display: block; text-align: center; padding: 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.86rem; font-weight: 600; }
+    .btn-out:hover { border-color: var(--blue); }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    @media (max-width: 600px) { .signup-box { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="brand">THE SUNDAY GLITCH™</div>
+      <div class="nav-links">
+        <a href="#inside">What's Inside</a>
+        <a href="#partner">Partners & Waitlist</a>
+        <a href="https://devpost.com" target="_blank">JanHacks™ 2027</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="banner-wrap">
+        <img src="banner.png" alt="The Sunday Glitch Banner" onerror="this.style.display='none'">
+      </div>
+      <div class="badge">AGES 13–25 • 100% AD-FREE UNTIL 1,000 SUBSCRIBERS</div>
+      <h1>Tech, startups & code.<br><span class="grad-text">Without the textbook boredom.</span></h1>
+      <p>Every Sunday, we break down the coolest dev tools, viral weekend projects, and startup drama in a 4-minute read written for teen hackers and young founders.</p>
+      <form id="subscribe-form" class="signup-box" action="https://formspree.io" method="POST">
+        <input type="email" name="email" placeholder="you@domain.xyz" required />
+        <input type="text" name="_gotcha" style="display:none" />
+        <button id="submit-btn" type="submit" class="btn-primary">Join Free →</button>
+      </form>
+      <div id="form-status"></div>
+      <div class="sub-note">100% free & currently ad-free. Unsubscribe in one click if your inbox gets jealous.</div>
+    </section>
+
+    <section class="presenting">
+      <div class="eyebrow">Co-Presented By • Main Sponsor</div>
+      <h2>🚀 JanHacks™ 2027</h2>
+      <p>Two full months (Jan 1 – Mar 1, 2027) to build anything you want—<strong>100% human-made, zero AI allowed</strong>, exclusively for teen students aged 13–18. Compete for <strong>$5,000+ in prizes & perks</strong>, CodeCrafters VIP memberships, and free 1-year <code>.xyz</code> domains.</p>
+      <a href="https://devpost.com" target="_blank" class="btn-cta">Register Free on Devpost →</a>
+    </section>
+
+    <section class="loop">
+      <div class="loop-label">Powered by JanHacks™ Official Partners</div>
+      <div class="marquee">
+        <div class="track">
+          <a href="https://gen.xyz" target="_blank" class="pill"><img src="https://amazonaws.com" alt=".xyz" onerror="this.style.display='none'"><span>.xyz Domains</span><span class="tag">JanHacks</span></a>
+          <a href="https://gen.xyz" target="_blank" class="pill">
+            <img src="https://amazonaws.com" alt=".xyz" onerror="this.style.display='none'">
+            <span>.xyz Domains</span>
+            <span class="tag">JanHacks</span>
+          </a>
+          <a href="https://codecrafters.io" target="_blank" class="pill">
+            <img src="https://amazonaws.com" alt="CodeCrafters" onerror="this.style.display='none'">
+            <span>CodeCrafters</span>
+            <span class="tag">JanHacks</span>
+          </a>
+          <div class="pill">
+            <img src="https://amazonaws.com" alt="OpenRubric" onerror="this.style.display='none'">
+            <span>OpenRubric</span>
+            <span class="tag">JanHacks</span>
+          </div>
+
+          <a href="https://gen.xyz" target="_blank" class="pill">
+            <img src="https://amazonaws.com" alt=".xyz" onerror="this.style.display='none'">
+            <span>.xyz Domains</span>
+            <span class="tag">JanHacks</span>
+          </a>
+          <a href="https://codecrafters.io" target="_blank" class="pill">
+            <img src="https://amazonaws.com" alt="CodeCrafters" onerror="this.style.display='none'">
+            <span>CodeCrafters</span>
+            <span class="tag">JanHacks</span>
+          </a>
+          <div class="pill">
+            <img src="https://amazonaws.com" alt="OpenRubric" onerror="this.style.display='none'">
+            <span>OpenRubric</span>
+            <span class="tag">JanHacks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="inside" class="section">
+      <div class="sec-head">
+        <h2>Why 13–25 Builders Read Every Sunday</h2>
+        <p>TLDR Tech’s clean developer breakdowns mixed with The Hustle’s punchy humor.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>🚀 The Big Glitch</h3>
+          <p>One deep-dive story on a wild startup move, a teen solo dev shipping something viral, or a tech trend actually worth your time.</p>
+        </div>
+        <div class="card">
+          <h3>⚡ Quick Bytes</h3>
+          <p>Rapid-fire updates on browsers, databases, frameworks, and indie launches—summarized in 3 sentences so you can get back to coding.</p>
+        </div>
+        <div class="card">
+          <h3>🛠️ Repo Radar</h3>
+          <p>Underrated open-source GitHub repos, free APIs, and student perks you can drop straight into your next hackathon build.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="partner" class="section">
+      <div class="sec-head">
+        <div class="status-pill">● Paid Sponsor Slots Open at 1,000 Subscribers</div>
+        <h2>Partner With The Sunday Glitch™</h2>
+        <p>We’re keeping every issue 100% ad-free until we hit 1,000 young builders. Running a teen hackathon? Swap logos free today—or join our sponsor waitlist below.</p>
+      </div>
+
+      <div class="swap-box">
+        <div>
+          <h4>🤝 Organizing a Teen or Student Hackathon? (Open Now • $0)</h4>
+          <p>We feature youth hackathons for <strong>1 full month</strong> in our newsletter and site loop for <strong>free</strong>—all we ask in return is <em>The Sunday Glitch</em> logo and link on your hackathon page.</p>
+        </div>
+        <a href="mailto:YOUR_EMAIL@://example.com" class="btn-primary">Request Free Swap →</a>
+      </div>
+
+      <div class="pricing">
+        <div class="tier featured">
+          <div>
+            <div class="tier-name">PRESENTING SPONSOR</div>
+            <div class="price">$100 <span>/ issue</span></div>
+            <ul>
+              <li>→ Top-of-email feature (~60 words + link)</li>
+              <li>→ Large "Co-Presented By" site spotlight</li>
+              <li>→ Written in our native high-click voice</li>
+            </ul>
+          </div>
+          <a href="mailto:YOUR_EMAIL@://example.com" class="btn-out">Join 1k Waitlist →</a>
+        </div>
+
+        <div class="tier">
+          <div>
+            <div class="tier-name">MID-ISSUE SPOTLIGHT</div>
+            <div class="price">$75 <span>/ issue</span></div>
+            <ul>
+              <li>→ Middle-of-email feature (~40 words + link)</li>
+              <li>→ Logo in our site partner loop</li>
+              <li>→ Between Quick Bytes & Repo Radar</li>
+            </ul>
+          </div>
+          <a href="mailto:YOUR_EMAIL@://example.com" class="btn-out">Join 1k Waitlist →</a>
+        </div>
+
+        <div class="tier">
+          <div>
+            <div class="tier-name">FOOTER FEATURE</div>
+            <div class="price">$50 <span>/ issue</span></div>
+            <ul>
+              <li>→ End-of-email shoutout (~60 words + link)</li>
+              <li>→ Logo in our site partner loop</li>
+              <li>→ Great for indie SaaS & dev utilities</li>
+            </ul>
+          </div>
+          <a href="mailto:YOUR_EMAIL@://example.com" class="btn-out">Join 1k Waitlist →</a>
+        </div>
+
+        <div class="tier">
+          <div>
+            <div class="tier-name">SITE LOOP SUPPORTER</div>
+            <div class="price">$25 <span>/ week</span></div>
+            <ul>
+              <li>→ Clickable logo in our homepage loop</li>
+              <li>→ 24/7 visibility to every visitor</li>
+              <li>→ Zero-fluff entry tier</li>
+            </ul>
+          </div>
+          <a href="mailto:YOUR_EMAIL@://example.com" class="btn-out">Join 1k Waitlist →</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>THE SUNDAY GLITCH™</strong> • Co-Presented by <a href="https://devpost.com" target="_blank" style="text-decoration: underline;">JanHacks™ 2027</a></p>
+      <p style="margin-top: 6px;">Built by Nazim Kalim Shaikh • Ages 13–25 Tech & Startup Digest</p>
+    </footer>
+  </div>
