@@ -90,8 +90,6 @@
     </nav>
 
     <section class="hero">
-      <div class="banner-wrap">
-        <img src="banner.png" alt="The Sunday Glitch Banner" onerror="this.style.display='none'">
       </div>
       <div class="badge">AGES 13–25 • 100% AD-FREE UNTIL WE HIT 1K SUBSCRIBERS</div>
       <h1>Tech, startups & code.<br><span class="grad-text">Without the textbook boredom.</span></h1>
@@ -104,6 +102,21 @@
       <div id="form-status"></div>
       <div class="sub-note">100% free & currently ad-free. Unsubscribe in one click.</div>
     </section>
+<button type="button" id="open-preview" class="btn-preview">See Preview</button>
+<div id="preview-modal" class="modal-backdrop" aria-hidden="true" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); align-items:center; justify-content:center;">
+  <div class="modal-card" style="background:#fff; padding:24px; border-radius:8px; max-width:500px; width:90%;">
+    <h3 id="preview-title">Preview Title</h3>
+    <p>Placeholder content for your preview modal.</p>
+    <button type="button" id="close-preview">Close</button>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById("preview-modal");
+  document.getElementById("open-preview").addEventListener("click", () => modal.style.display = "flex");
+  document.getElementById("close-preview").addEventListener("click", () => modal.style.display = "none");
+</script>
+
 
     <section class="presenting">
       <div class="eyebrow">Co-Presented By • Main Sponsor</div>
